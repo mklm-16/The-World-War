@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عندما اشتعل العالم! - الحربان العالميتان</title>
+    <style>
+        /* --------------------------
+        | الألوان والخطوط الأساسية
+        | -------------------------- */
+        body {
+            background-color: #222222;
+            color: #DDDDDD;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-top: 60px;
+            text-align: right;
+            line-height: 1.7;
+        }
+
+        /* --------------------------
+        | شريط التنقل
+        | -------------------------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: #1a1a1a;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-button {
+            background-color: transparent;
+            border: none;
+            color: #DDDDDD;
+            padding: 15px 30px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            border-bottom: 3px solid transparent;
+            flex-direction: column;
+            font-weight: bold;
+        }
+
+        .nav-button span:first-child {
+             margin-bottom: 5px;
+        }
+
+        .nav-button:hover {
+            background-color: #333333;
+        }
+
+        .nav-button.active {
+            color: #B8860B;
+            border-bottom-color: #B8860B;
+            background-color: #333333;
+        }
+
+        /* --------------------------
+        | الأيقونات
+        | -------------------------- */
+        .icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* --------------------------
+        | هيكل الصفحة والمحتوى
+        | -------------------------- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* إخفاء الجميع مع إظهار المقدمة في CSS لضمان عدم وجود صفحة رمادية */
+        .page-section {
+            display: none;
+            padding: 40px 0;
+            border-bottom: 1px solid #333333;
+        }
+
+        #intro {
+            display: block;
+        }
+
+        .page-section:last-child {
+            border-bottom: none;
+        }
+
+        /* --------------------------
+        | تنسيقات المحتوى
+        | -------------------------- */
+
+        #intro h1 {
+            font-size: 4em;
+            color: #B8860B;
+            text-align: center;
+            margin-bottom: 0.5em;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(184, 134, 11, 0.4);
+        }
+
+        #intro p {
+            font-size: 1.2em;
+            text-align: center;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .history-section h2 {
+            font-size: 2.5em;
+            border-bottom: 2px solid #555555;
+            padding-bottom: 10px;
+            color: #DDDDDD;
+            margin-bottom: 30px;
+        }
+
+        .history-section h3 {
+            color: #B8860B;
+            font-size: 1.6em;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        .content-block {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .content-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 2;
+        }
+
+        .image-container {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        /* 🚨 التعديل على تنسيق الصورة لضمان التوافق وإزالة مشاكل التحميل */
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #555555;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            display: block; 
+        }
+
+        .video-card {
+            background-color: #333333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card a {
+            color: #B8860B;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .video-card a:hover {
+            text-decoration: underline;
+        }
+
+        .video-meta {
+            font-size: 0.9em;
+            color: #AAAAAA;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button class="nav-button active" data-target="intro" onclick="showSection('intro', this)">
+            <span class="icon">🗺</span>
+            <span style="font-size: 12px;">مقدمة</span>
+        </button>
+        <button class="nav-button" data-target="ww1" onclick="showSection('ww1', this)">
+            <span class="icon">🪖</span>
+            <span style="font-size: 12px;">الحرب العالمية الاولى </span>
+        </button>
+        <button class="nav-button" data-target="ww2" onclick="showSection('ww2', this)">
+            <span class="icon">✈</span>
+            <span style="font-size: 12px;">الحرب العالمية الثانية </span>
+        </button>
+        <button class="nav-button" data-target="videos" onclick="showSection('videos', this)">
+            <span class="icon">▶</span>
+            <span style="font-size: 12px;">فيديوهات</span>
+        </button>
+    </nav>
+
+    <div class="container">
+
+        <section id="intro" class="page-section">
+            <h1>عندما اشتعل العالم!</h1>
+            <p>
+                نستكشف في هذا الموقع حقبة الظلام والنار التي اجتاحت كوكبنا مرتين في القرن العشرين. قصص عن الصمود، التضحية، والتغييرات الجذرية التي أعادت تشكيل الخرائط والسياسات إلى الأبد. انضم إلينا في رحلة عبر خنادق الحرب العالمية الأولى وساحات معارك الحرب العالمية الثانية لنفهم كيف بدأ كل شيء، وماذا كانت النتائج.
+            </p>
+            <p>
+                هنا، التاريخ ليس مجرد أحداث، بل هو شرارة أضاءت طريقنا إلى الحاضر، وتذكرة دائمة بثمن السلام.
+            </p>
+        </section>
+
+        <section id="ww1" class="page-section history-section">
+            <h2>الحرب العالمية الأولى (1914 - 1918)</h2>
+
+            <div class="content-block">
+                <div class="text-content">
+                    <h3>أسباب الحرب</h3>
+                    <p>
+                      بدأت الحرب العالمية الأولى نتيجة مجموعة من العوامل المعقدة في أوروبا. الصراعات القومية بين الدول الكبرى أدت إلى توتر مستمر، كما أن التحالفات العسكرية المعقدة بين الدول أدت إلى تكوين معسكرين رئيسيين: الحلفاء والقوى المركزية. السبب المباشر للحرب كان اغتيال الأرشيدوق فرانز فرديناند، وريث عرش النمسا – المجر، في 28 يونيو 1914 على يد قومي صربي، وهو الحدث الذي أشعل شرارة الصراع الكبير.
+                    </p>
+                    <p>
+                        *معلومات إضافية:* و ايضا اندلعت الحرب العالمية الأولى بسبب مجموعة من العوامل المتراكمة في أوروبا. التوترات القومية داخل الإمبراطوريات الكبرى، خاصة النمسا – المجر، ساهمت في صعوبة التعايش بين الشعوب المختلفة. إضافة لذلك، التحالفات العسكرية المعقدة جعلت أي صراع صغير يتحول بسرعة إلى حرب شاملة، بينما سباق التسلح والصعود الصناعي لألمانيا زاد من التوتر بين الدول الكبرى.
+
+                     كما أن المنافسة على المستعمرات في أفريقيا وآسيا وأزمات البلقان المتكررة جعلت الأجواء مشحونة، وفشل الدبلوماسية في حل النزاعات زاد من احتمالية اندلاع الحرب..
+                    </p>
+
+                    <h3>أبرز الأحداث والخط الزمني</h3>
+                    <p>اندلعت الحرب رسميًا في 28 يوليو 1914 عندما أعلنت النمسا – المجر الحرب على صربيا، وتبعتها سلسلة من الإعلانات بين الدول الكبرى مثل ألمانيا وروسيا وفرنسا. في عام 1915، تم استخدام الغازات السامة لأول مرة، مما أضاف بعدًا جديدًا للوحشية في المعارك. شهد عام 1916 معركة فردان ومعركة السوم التي أسفرت عن خسائر بشرية هائلة، بينما دخلت الولايات المتحدة الحرب في 1917، مما ساعد الحلفاء على تحقيق توازن القوى. انتهت الحرب في 11 نوفمبر 1918 بتوقيع هدنة كومبيين، التي أنهت القتال على الجبهة الغربية.
+                    </p>
+                </div>
+                <div class="image-container">
+                    <img src="https://th.bing.com/th/id/R.ea3630f5f1c2aec1e5c7d78dbe18aa5a?rik=biYTTJG5zEVFRw&riu=http%3a%2f%2f3.bp.blogspot.com%2f-HgLrfZYVrXk%2fU6iUDf-EN1I%2fAAAAAAAAScw%2fXeVFq2rWTGk%2fs1600%2fserajevo%2b28%2bjune%2b2014.PNG&ehk=qk%2bFIpJBXk5jwNgyv6U4OVdiyrUn44TkbuRe2m8WTg8%3d&risl=&pid=ImgRaw&r=0" alt="صورة اغتيال الأرشيدوق فرانز فرديناند، الشرارة التي أشعلت الحرب العالمية الأولى">
+                    <p style="font-size: 0.8em; color: #AAAAAA;">اغتيال فرانز فرديناند - الشرارة المباشرة للحرب.</p>
+                </div>
+            </div>
+
+            <div class="content-block reverse">
+                <div class="text-content">
+                    <h3>جبهات النزاع وحرب الخنادق</h3>
+                    <p>
+                        انقسمت الحرب إلى جبهتين رئيسيتين:
+                        <ul>
+                            <li>*الجبهة الغربية:* وهي الجبهة التي تحولت إلى مستنقع *حرب الخنادق* الشهيرة، حيث ثبتت الخطوط الأمامية لسنوات على طول بلجيكا وشمال فرنسا. هذا النوع من القتال أدى إلى ملايين الضحايا مقابل مكاسب ضئيلة جداً في الأراضي.</li>
+                            <li>*الجبهة الشرقية:* وكانت أكثر ديناميكية، وشهدت صراعاً مريراً بين ألمانيا والنمسا والمجر ضد الإمبراطورية الروسية، والتي انتهت بانهيار روسيا وانسحابها من الحرب عام 1917.</li>
+                        </ul>
+                    </p>
+                    <h3>الشخصيات البارزة</h3>
+                    <p>
+                      برز خلال الحرب عدد من الشخصيات المؤثرة، من بينها الأرشيدوق فرانز فرديناند الذي كان سبب بداية الحرب، وودرو ويلسون رئيس الولايات المتحدة الذي قاد بلاده نحو دعم الحلفاء، وكذلك جورج كليمنصو رئيس وزراء فرنسا، وشخصيات ألمانية بارزة ساهمت في مجريات الحرب.
+                    </p>
+                    <h3>التقنيات والأسلحة</h3>
+                    <p>
+                      شهدت الحرب العالمية الأولى ظهور أسلحة جديدة وحديثة بالنسبة لذلك الوقت، مثل الرشاشات الثقيلة، الغاز الكيماوي (الكلور والخردل)، الدبابات الأولى، والمدافع الثقيلة. هذه الأسلحة أحدثت تغييرًا جذريًا في طرق القتال، وجعلت الحرب أكثر دموية وأطول مدة من أي صراع سابق.
+                    </p>
+                    <h3>النتائج</h3>
+                    <p>
+                      الحرب العالمية الأولى عن سقوط عدة إمبراطوريات مثل ألمانيا، النمسا – المجر، روسيا، والدولة العثمانية. وتم توقيع معاهدة فرساي في 1919 التي فرضت شروطًا قاسية على ألمانيا. كما تم تأسيس عصبة الأمم في محاولة للحفاظ على السلام، وشهدت أوروبا تغييرات كبيرة في الحدود السياسية والاجتماعية.
+                    </p>
+                </div>
+                <div class="image-container">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.2EY0ZTBqcsmSz4FmOwI_dwHaEf?rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة جنود بريطانيين في خندق بالجبهة الغربية للحرب العالمية الأولى">
+                    <p style="font-size: 0.8em; color: #AAAAAA;">حرب الخنادق - رمز للصمود والمعاناة الطويلة.</p>
+                </div>
+
+                <div class="image-container":>
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.W7xqFnw9VfxCTv4XlszJ4AHaE_?rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة تظهر لنا عن الادوات المستعلمة في الحرب العالمية الاولى">
+                </div>
+            </div>
+            <hr>
+
+        </section>
+
+        <section id="ww2" class="page-section history-section">
+            <h2>الحرب العالمية الثانية (1939 - 1945)</h2>
+
+            <div class="content-block">
+                <div class="text-content">
+                    <h3>أسباب الحرب</h3>
+                    <p>
+                      بدأت الحرب العالمية الثانية نتيجة مجموعة من الأزمات الاقتصادية والسياسية العالمية، أبرزها الكساد الكبير وشروط معاهدة فرساي القاسية على ألمانيا بعد الحرب العالمية الأولى. صعود الديكتاتوريين مثل أدولف هتلر في ألمانيا وبينيتو موسوليني في إيطاليا، إلى جانب الطموحات التوسعية لدول المحور، شكلت البيئة المثالية لاندلاع حرب عالمية جديدة
+                         اندلعت الحرب العالمية الثانية نتيجة مجموعة من العوامل المتراكمة. فشل عصبة الأمم في منع العدوان الدولي، وسياسات الاسترضاء من فرنسا وبريطانيا، أعطى الديكتاتوريين فرصة للتوسع. كما لعبت الطموحات التوسعية لألمانيا وإيطاليا واليابان دورًا كبيرًا، إلى جانب التوترات في أوروبا الشرقية والبلقان والصراع الأيديولوجي بين الفاشية والديمقراطية والشيوعية. كل هذه العوامل، مع الصدمات الاقتصادية والسياسية السابقة، جعلت اندلاع حرب شاملة أمرًا شبه محتوم، حتى غزو بولندا في 1 سبتمبر 1939 الذي أشعل الحرب.
+                    </p>
+
+                    <h3>أبرز الأحداث والخط الزمني</h3>
+                    <p>
+                         اندلعت الحرب العالمية الثانية في 1 سبتمبر 1939 مع غزو ألمانيا لبولندا، ما أدى إلى إعلان بريطانيا وفرنسا الحرب على ألمانيا. في عام 1940 سقطت فرنسا، وشهدت بريطانيا معارك جوية شرسة. في 7 ديسمبر 1941، هاجمت اليابان بيرل هاربر، مما أدى إلى دخول الولايات المتحدة الحرب. شهدت الحرب معارك حاسمة مثل ستالينغراد بين 1942 و1943، وإنزال النورماندي في 6 يونيو 1944، قبل أن تستسلم ألمانيا في 8 مايو 1945، وتليها اليابان في 2 سبتمبر بعد قصف هيروشيما وناجازاكي بالقنابل الذرية.
+                    </p> 
+                     
+                </div>
+                <div class="image-container">
+                    <img src="https://cdn.sotor.com/thumbs/fit630x300/23101/1616332897/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%B9%D9%86_%D8%A3%D8%AF%D9%88%D9%84%D9%81_%D9%87%D8%AA%D9%84%D8%B1.jpg" alt="صورة أدولف هتلر وهو يلقي خطاباً">
+                    <p style="font-size: 0.8em; color: #AAAAAA;">أدولف هتلر - قائد ألمانيا النازية والمحرك الرئيسي للحرب.</p>
+                </div>
+            </div>
+
+
+                <div class="text-content">
+                    <h3> الجبهات</h3>
+                    <p>
+                       امتدت الحرب العالمية الثانية عبر عدة جبهات: في أوروبا الغربية كانت المعارك بين ألمانيا والدول المحتلة، بينما في أوروبا الشرقية كانت ألمانيا تواجه الاتحاد السوفيتي في معارك ضخمة. في المحيط الهادئ، خاضت اليابان معارك ضد الولايات المتحدة ودول الحلفاء الأخرى.
+                    </p>
+
+                    <h3>الشخصيات البارزة</h3>
+                    <p>
+                       برز خلال الحرب العالمية الثانية عدد من القادة العالميين المؤثرين، من بينهم أدولف هتلر حاكم ألمانيا، وبينيتو موسوليني في إيطاليا، وفرانكلين روزفلت رئيس الولايات المتحدة، وونستون تشرشل رئيس وزراء بريطانيا، وجوزيف ستالين زعيم الاتحاد السوفيتي.
+                    </p>
+
+                    <h3>التقنيات والأسلحة</h3>
+                    <p>
+                     تميزت الحرب العالمية الثانية باستخدام تقنيات متقدمة عن الحرب السابقة، مثل الدبابات السريعة والمتطورة، الطائرات الحربية، القنابل الذرية، والغواصات والمدمرات البحرية الحديثة. هذه الأسلحة ساعدت على تكثيف الهجمات وسرعة الحسم العسكري، وجعلت الحرب أكثر دموية وشمولية. 
+                    </p>
+
+                    <h3>النتائج</h3>
+                    <p>
+أدت الحرب إلى انهيار دول المحور، وتأسيس الأمم المتحدة في محاولة للحفاظ على السلام العالمي. كما أسفرت الحرب عن تغييرات كبيرة في الخريطة السياسية والاقتصادية، وظهور قوتين عظيمتين: الولايات المتحدة والاتحاد السوفيتي، مما مهد لبداية الحرب الباردة.                      
+                    </p>
+
+                </div>
+                <div class="image-container">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.TrLXGyL4ta_N_Tpu7gSPsAHaE8?w=3072&h=2048&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة تظهر مقارنة بين مدينة ناغازاكي قبل وبعد القنبلة الذرية">
+                    <p style="font-size: 0.8em; color: #AAAAAA;">ناغازاكي - نهاية الحرب وبداية العصر النووي.</p>
+                </div>
+              
+                <div class="image-container">
+                    <img src="https://www.picclickimg.com/NvwAAOSwsatnsfF1/Wwii-Raf-Vought-F4U-Corsair-Fighters-Onboard-Carrier.webp" alt="صورة تظهر لنا عن الطائرات المستخدمة في الحرب العالمية الثانية">
+                </div> 
+
+            </div>
+            <hr>
+
+        </section>
+
+        <section id="videos" class="page-section">
+            <h2>شاهد المزيد: فيديوهات توضيحية</h2>
+            <p>
+                إليك رابطان لفيديوهين يقدمان ملخصاً ممتازاً وموجزاً ومستمداً من قناة <strong>حسين عبدالله Hussain Abdullah</strong> عن كلتا الحربين.
+            </p>
+
+            <div class="video-card">
+                <h3>الفيديو الأول: الحرب العالمية الأولى</h3>
+                <p><strong>العنوان:</strong> الحرب العالمية الأولى باختصار</p>
+                <p class="video-meta"><strong>القناة:</strong> حسين عبدالله Hussain Abdullah</p>
+                <p class="video-meta"><strong>المدة:</strong> 24 دقيقة و 50 ثانية</p>
+                <a href="http://www.youtube.com/watch?v=QYwrowgCquw" target="_blank">
+                    ▶ مشاهدة فيديو الحرب العالمية الأولى على يوتيوب
+                </a>
+            </div>
+
+            <div class="video-card">
+                <h3>الفيديو الثاني: الحرب العالمية الثانية</h3>
+                <p><strong>العنوان:</strong> الحرب العالمية الثانية باختصار</p>
+                <p class="video-meta"><strong>القناة:</strong> حسين عبدالله Hussain Abdullah</p>
+                <p class="video-meta"><strong>المدة:</strong> 55 دقيقة و 39 ثانية</p>
+                <a href="http://www.youtube.com/watch?v=2CMoyNf4_1M" target="_blank">
+                    ▶ مشاهدة فيديو الحرب العالمية الثانية على يوتيوب
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // تعريف المتغيرات عالمياً لكي تراها الدالة showSection
+        const navButtons = document.querySelectorAll('.nav-button');
+        const sections = document.querySelectorAll('.page-section');
+
+        // تعريف الدالة showSection لتستدعيها الأزرار مباشرة
+        function showSection(targetId, clickedButton) {
+            // 1. إخفاء جميع الأقسام
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 2. إظهار القسم المستهدف
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // 3. إزالة حالة النشاط من جميع الأزرار
+            navButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 4. إضافة حالة النشاط للزر الذي تم النقر عليه (الذي مررناه كـ clickedButton)
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
